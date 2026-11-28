@@ -1631,6 +1631,8 @@ input:checked + .slider:before { transform: translateX(22px); }
 @keyframes toastFadeOut { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-20px); } }
 
 /* SweetAlert Neon Styles */
+div:where(.swal2-container),
+.swal2-container { z-index: 20000 !important; }
 .swal-primary-btn { color: #fff !important; font-weight: bold !important; }
 div:where(.swal2-container) button:where(.swal2-styled).swal2-confirm { background-color: var(--primary-color) !important; }
 
