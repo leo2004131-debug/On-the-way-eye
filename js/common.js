@@ -59,11 +59,10 @@ function escapeHTML(str) {
     }[tag]));
 }
 
-/* 登入狀態存於 sessionStorage：同一瀏覽器工作階段內換頁免重登，
-   關閉瀏覽器後失效，重開 index 一律回到登入頁 */
+/* 登入狀態存於 localStorage：關閉網頁或瀏覽器後重新打開仍保留登入狀態，
+   直到使用者主動登出為止 */
 function loadCurrentUser() {
-    localStorage.removeItem('currentUser'); // 清掉舊版殘留的永久登入紀錄
-    const saved = sessionStorage.getItem('currentUser');
+    const saved = localStorage.getItem('currentUser');
     if (saved) {
         try { currentUser = JSON.parse(saved); } catch (e) { currentUser = null; }
     }
@@ -81,7 +80,7 @@ function requireLogin() {
 
 function saveCurrentUser() {
     const { pass, ...safeUser } = currentUser;
-    sessionStorage.setItem('currentUser', JSON.stringify(safeUser));
+    localStorage.setItem('currentUser', JSON.stringify(safeUser));
 }
 
 /* 換頁後從 Firestore 重新同步餘額與頭像，避免本機快取過期 */
@@ -101,7 +100,7 @@ async function refreshUserFromDB() {
 function handleLogout() {
     return (async () => {
         if (await appConfirm('確定要登出嗎？')) {
-            sessionStorage.removeItem('currentUser');
+            localStorage.removeItem('currentUser');
             location.href = 'index.html';
         }
     })();
